@@ -1,0 +1,28 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Local dependencies
+vendor/
+node_modules/
+
+# Temporary project files
+scratch/
+config/database.phpuploads/
+config/database.php
+uploads/
