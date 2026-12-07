@@ -75,9 +75,9 @@ BEGIN
     IF v_task_status IS NULL THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Trigger validation error: Target task does not exist.';
-    ELSEIF v_task_status != 'OPEN' THEN
+    ELSEIF v_task_status = 'CANCELLED' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Trigger validation error: Applications can only be submitted to OPEN tasks.';
+            SET MESSAGE_TEXT = 'Trigger validation error: Applications cannot be submitted to CANCELLED tasks.';
     ELSEIF NEW.applicant_id = v_poster_id THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Trigger validation error: A task poster cannot apply to their own task.';
